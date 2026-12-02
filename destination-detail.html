@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Destination Itinerary | Sundarban Trails</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header sticky-top bg-white border-bottom">
+    <nav class="navbar navbar-expand-lg container py-2" aria-label="Main navigation">
+      <a class="navbar-brand fw-bold text-forest" href="index.html">Sundarban Trails</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="destinations.html">Destinations</a></li>
+          <li class="nav-item"><a class="nav-link" href="packages.html">Packages &amp; Pricing</a></li>
+          <li class="nav-item"><a class="nav-link" href="booking.html">Booking</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main class="py-4 py-lg-5">
+    <div class="container">
+      <nav aria-label="Breadcrumb" class="mb-3">
+        <ol class="breadcrumb small mb-0">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item"><a href="destinations.html">Destinations</a></li>
+          <li class="breadcrumb-item active" id="breadcrumbPlace" aria-current="page">Itinerary</li>
+        </ol>
+      </nav>
+
+      <!-- Switch between destinations easily -->
+      <div class="d-flex flex-wrap gap-2 mb-4" role="group" aria-label="Select destination itinerary">
+        <a href="destination-detail.html?place=sundarbans" class="btn btn-sm btn-outline-forest" data-place-link="sundarbans">Sundarbans</a>
+        <a href="destination-detail.html?place=sylhet" class="btn btn-sm btn-outline-forest" data-place-link="sylhet">Sylhet</a>
+        <a href="destination-detail.html?place=bandarban" class="btn btn-sm btn-outline-forest" data-place-link="bandarban">Bandarban</a>
+        <a href="destination-detail.html?place=coxs-bazar" class="btn btn-sm btn-outline-forest" data-place-link="coxs-bazar">Cox's Bazar</a>
+      </div>
+
+      <article id="detailContent" class="card border-0 shadow-sm overflow-hidden">
+        <div class="row g-0">
+          <div class="col-lg-5">
+            <img id="detailImg" src="images/dest-sundarbans.jpg" alt="Destination scenery" class="img-fluid h-100 w-100 object-fit-cover" />
+          </div>
+          <div class="col-lg-7 p-4 p-md-5">
+            <span id="detailRegion" class="badge bg-forest-soft text-forest mb-2">Khulna Division</span>
+            <h1 id="detailTitle" class="fw-bold text-forest mb-2">Sundarbans Mangrove Cruise</h1>
+            <p id="detailPrice" class="fs-5 fw-bold mb-3">BDT 14,500 per person</p>
+            <p id="detailSummary" class="text-secondary mb-4"></p>
+
+            <h2 class="h5 fw-bold mb-3">Day-by-Day Itinerary</h2>
+            <div id="detailItinerary" class="vstack gap-3 mb-4"></div>
+
+            <div class="d-flex flex-wrap gap-2">
+              <a id="detailBookBtn" href="booking.html?pkg=sundarbans-explorer" class="btn btn-amber fw-semibold">Book This Trip</a>
+              <a href="packages.html" class="btn btn-outline-secondary">Compare Packages</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer bg-dark text-light pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <h3 class="h5 fw-bold text-white">Sundarban Trails</h3>
+          <p class="small text-secondary mb-2">House 24, Road 7/A, Dhanmondi, Dhaka 1209</p>
+          <p class="small text-secondary mb-0">Phone: +880 1711-000123 | Email: hello@sundarbantrails.com</p>
+        </div>
+        <div class="col-md-4">
+          <h3 class="h6 text-uppercase fw-bold text-white">Quick Links</h3>
+          <ul class="list-unstyled small">
+            <li><a href="index.html" class="footer-link">Home</a></li>
+            <li><a href="about.html" class="footer-link">About</a></li>
+            <li><a href="destinations.html" class="footer-link">Destinations</a></li>
+            <li><a href="packages.html" class="footer-link">Packages &amp; Pricing</a></li>
+            <li><a href="contact.html" class="footer-link">Contact &amp; FAQ</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h3 class="h6 text-uppercase fw-bold text-white">Popular Trips</h3>
+          <ul class="list-unstyled small">
+            <li><a href="destination-detail.html?place=sundarbans" class="footer-link">Sundarbans Mangrove Cruise</a></li>
+            <li><a href="destination-detail.html?place=sylhet" class="footer-link">Sylhet Tea &amp; Swamp Tour</a></li>
+            <li><a href="destination-detail.html?place=bandarban" class="footer-link">Bandarban Hill Retreat</a></li>
+            <li><a href="destination-detail.html?place=coxs-bazar" class="footer-link">Cox's Bazar &amp; Inani Coast</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="border-secondary my-4" />
+      <p class="small text-secondary text-center mb-0">&copy; 2026 Sundarban Trails. Built for CIS 133L Lab Project.</p>
+    </div>
+  </footer>
+
+  <button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="Scroll back to top">&uarr;</button>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

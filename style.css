@@ -1,0 +1,292 @@
+/* Sundarban Trails - External Stylesheet */
+:root {
+  --forest: #1b4332;
+  --forest-dark: #122e22;
+  --forest-soft: #e6f0eb;
+  --amber: #e09f3e;
+  --amber-dark: #9c6212;
+  --surface: #f8f9fa;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: #1f2933;
+  background-color: #ffffff;
+}
+
+/* Custom brand helpers over Bootstrap */
+.text-forest {
+  color: var(--forest) !important;
+}
+
+.text-amber-dark {
+  color: var(--amber-dark) !important;
+}
+
+.bg-forest-soft {
+  background-color: var(--forest-soft) !important;
+}
+
+.btn-forest {
+  background-color: var(--forest);
+  border-color: var(--forest);
+  color: #ffffff;
+}
+
+.btn-forest:hover,
+.btn-forest:focus {
+  background-color: var(--forest-dark);
+  border-color: var(--forest-dark);
+  color: #ffffff;
+}
+
+.btn-outline-forest {
+  border-color: var(--forest);
+  color: var(--forest);
+}
+
+.btn-outline-forest:hover,
+.btn-outline-forest:focus {
+  background-color: var(--forest);
+  border-color: var(--forest);
+  color: #ffffff;
+}
+
+.btn-amber {
+  background-color: var(--amber);
+  border-color: var(--amber);
+  color: #141414;
+}
+
+.btn-amber:hover,
+.btn-amber:focus {
+  background-color: #c9892a;
+  border-color: #c9892a;
+  color: #141414;
+}
+
+.table-forest th {
+  background-color: var(--forest);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.link-forest {
+  color: var(--forest);
+  text-decoration: none;
+}
+
+.link-forest:hover {
+  text-decoration: underline;
+}
+
+/* Navigation active indicator */
+.navbar .nav-link.active {
+  color: var(--forest) !important;
+  font-weight: 600;
+  border-bottom: 2px solid var(--amber);
+}
+
+/* Hero Slider */
+.hero-slider {
+  position: relative;
+  width: 100%;
+  height: 520px;
+  overflow: hidden;
+  background-color: #111827;
+}
+
+.slides-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease;
+}
+
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.62);
+}
+
+.slide-caption {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  color: #ffffff;
+}
+
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.85);
+  color: #111827;
+  font-size: 1.1rem;
+  cursor: pointer;
+  z-index: 3;
+}
+
+.slider-btn:hover {
+  background-color: #ffffff;
+}
+
+.prev-btn {
+  left: 16px;
+}
+
+.next-btn {
+  right: 16px;
+}
+
+.slider-dots {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 3;
+}
+
+.slider-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid #ffffff;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+.slider-dot.active {
+  background-color: var(--amber);
+  border-color: var(--amber);
+}
+
+/* Card & Team Images */
+.dest-img {
+  height: 185px;
+  object-fit: cover;
+}
+
+.team-photo {
+  height: 240px;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* Footer */
+.footer-link {
+  color: #adb5bd;
+  text-decoration: none;
+  display: inline-block;
+  padding: 2px 0;
+}
+
+.footer-link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* Scroll-to-top button */
+.scroll-top-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--forest);
+  color: #ffffff;
+  font-size: 1.25rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.scroll-top-btn.visible {
+  display: flex;
+}
+
+.scroll-top-btn:hover {
+  background-color: var(--amber);
+  color: #141414;
+}
+
+/* FAQ Accordion */
+.faq-trigger {
+  background: #ffffff;
+  border: none;
+  color: #1f2933;
+}
+
+.faq-trigger:hover {
+  background-color: var(--surface);
+}
+
+.faq-panel {
+  display: none;
+}
+
+.faq-item.open .faq-panel {
+  display: block;
+}
+
+.faq-item.open .faq-icon {
+  transform: rotate(45deg);
+}
+
+.faq-icon {
+  transition: transform 0.2s ease;
+  font-size: 1.25rem;
+}
+
+/* Responsive Breakpoints: Tablet & Mobile */
+@media (max-width: 991.98px) {
+  .hero-slider {
+    height: 440px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .hero-slider {
+    height: 390px;
+  }
+
+  .slide-caption h1,
+  .slide-caption h2 {
+    font-size: 1.75rem;
+  }
+
+  .slider-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 0.95rem;
+  }
+}

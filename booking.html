@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a Tour | Sundarban Trails</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header sticky-top bg-white border-bottom">
+    <nav class="navbar navbar-expand-lg container py-2" aria-label="Main navigation">
+      <a class="navbar-brand fw-bold text-forest" href="index.html">Sundarban Trails</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="destinations.html">Destinations</a></li>
+          <li class="nav-item"><a class="nav-link" href="packages.html">Packages &amp; Pricing</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="booking.html">Booking</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main class="py-4 py-lg-5">
+    <div class="container">
+      <nav aria-label="Breadcrumb" class="mb-3">
+        <ol class="breadcrumb small mb-0">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Booking</li>
+        </ol>
+      </nav>
+
+      <h1 class="fw-bold text-forest mb-2">Book Your Trip</h1>
+      <p class="text-secondary mb-4">Fill out your travel details below. Any group of 5 or more travelers automatically gets a 10% discount.</p>
+
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <form id="bookingForm" class="card border-0 shadow-sm p-4" novalidate>
+            <div class="mb-3">
+              <label for="fullName" class="form-label fw-semibold">Full Name *</label>
+              <input type="text" class="form-control" id="fullName" name="fullName" placeholder="e.g., Farhana Rahman" />
+              <div class="field-error text-danger small mt-1" id="fullNameError"></div>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="email" class="form-label fw-semibold">Email Address *</label>
+                <input type="email" class="form-control" id="email" name="email" placeholder="farhana@example.com" />
+                <div class="field-error text-danger small mt-1" id="emailError"></div>
+              </div>
+              <div class="col-md-6">
+                <label for="phone" class="form-label fw-semibold">Phone Number *</label>
+                <input type="tel" class="form-control" id="phone" name="phone" placeholder="01712345678" />
+                <div class="field-error text-danger small mt-1" id="phoneError"></div>
+              </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="travelDate" class="form-label fw-semibold">Travel Date *</label>
+                <input type="date" class="form-control" id="travelDate" name="travelDate" />
+                <div class="field-error text-danger small mt-1" id="travelDateError"></div>
+              </div>
+              <div class="col-md-6">
+                <label for="travelers" class="form-label fw-semibold">Number of Travelers *</label>
+                <input type="number" class="form-control" id="travelers" name="travelers" min="1" max="30" value="1" />
+                <div class="field-error text-danger small mt-1" id="travelersError"></div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="destinationSelect" class="form-label fw-semibold">Destination &amp; Package *</label>
+              <select class="form-select" id="destinationSelect" name="destinationSelect">
+                <option value="sundarbans-explorer" data-price="14500">Sundarbans Explorer (BDT 14,500 / person)</option>
+                <option value="bandarban-ridge" data-price="13000">Bandarban Ridge (BDT 13,000 / person)</option>
+                <option value="sylhet-escape" data-price="11000">Sylhet Escape (BDT 11,000 / person)</option>
+                <option value="coxs-bazar-coast" data-price="9500">Cox's Bazar Coast (BDT 9,500 / person)</option>
+              </select>
+            </div>
+
+            <fieldset class="mb-3">
+              <legend class="col-form-label fw-semibold pt-0">Tour Type</legend>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="tourType" id="typeGroup" value="Group Tour" checked />
+                <label class="form-check-label" for="typeGroup">Group Tour</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="tourType" id="typeFamily" value="Family / Private" />
+                <label class="form-check-label" for="typeFamily">Family / Private</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="tourType" id="typeCustom" value="Custom" />
+                <label class="form-check-label" for="typeCustom">Custom</label>
+              </div>
+            </fieldset>
+
+            <fieldset class="mb-3">
+              <legend class="col-form-label fw-semibold pt-0">Optional Add-ons (per traveler)</legend>
+              <div class="form-check">
+                <input class="form-check-input addon-check" type="checkbox" id="addonHotel" value="2500" />
+                <label class="form-check-label" for="addonHotel">Room Upgrade / Extra Night (+BDT 2,500 / person)</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input addon-check" type="checkbox" id="addonGuide" value="1200" />
+                <label class="form-check-label" for="addonGuide">Private Photography &amp; Nature Guide (+BDT 1,200 / person)</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input addon-check" type="checkbox" id="addonPickup" value="1500" />
+                <label class="form-check-label" for="addonPickup">Dhaka Pickup / Drop Assistance (+BDT 1,500 / person)</label>
+              </div>
+            </fieldset>
+
+            <div class="mb-4">
+              <label for="notes" class="form-label fw-semibold">Special Notes (Optional)</label>
+              <textarea class="form-control" id="notes" name="notes" rows="3" placeholder="Dietary preferences, senior travelers, or preferred departure time..."></textarea>
+            </div>
+
+            <div class="d-flex gap-2">
+              <button type="submit" class="btn btn-amber fw-semibold px-4">Submit Inquiry</button>
+              <button type="reset" id="resetBookingBtn" class="btn btn-outline-secondary">Reset</button>
+            </div>
+
+            <div id="bookingSuccess" class="alert alert-success mt-4 d-none" role="status"></div>
+          </form>
+        </div>
+
+        <!-- Live cost estimator -->
+        <div class="col-lg-5">
+          <aside class="card border-0 shadow-sm p-4 bg-light sticky-top" style="top: 5.5rem;" aria-label="Booking cost estimate">
+            <h2 class="h4 fw-bold text-forest mb-3">Live Cost Estimate</h2>
+            <dl class="row mb-0">
+              <dt class="col-7 text-secondary">Rate per person (incl. add-ons)</dt>
+              <dd class="col-5 text-end fw-semibold" id="estUnitPrice">BDT 14,500</dd>
+
+              <dt class="col-7 text-secondary">Travelers</dt>
+              <dd class="col-5 text-end fw-semibold" id="estTravelers">1</dd>
+
+              <dt class="col-7 text-secondary">Subtotal</dt>
+              <dd class="col-5 text-end fw-semibold" id="estSubtotal">BDT 14,500</dd>
+
+              <dt class="col-7 text-secondary">Group Discount (10% for 5+)</dt>
+              <dd class="col-5 text-end fw-semibold text-success" id="estDiscount">-BDT 0</dd>
+
+              <dt class="col-7 fs-5 fw-bold text-forest border-top pt-3 mt-2">Estimated Total</dt>
+              <dd class="col-5 fs-5 fw-bold text-forest text-end border-top pt-3 mt-2" id="estTotal">BDT 14,500</dd>
+            </dl>
+            <p class="small text-muted mt-3 mb-0">
+              Final confirmation is sent by email or phone after availability is checked.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer bg-dark text-light pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <h3 class="h5 fw-bold text-white">Sundarban Trails</h3>
+          <p class="small text-secondary mb-2">House 24, Road 7/A, Dhanmondi, Dhaka 1209</p>
+          <p class="small text-secondary mb-0">Phone: +880 1711-000123 | Email: hello@sundarbantrails.com</p>
+        </div>
+        <div class="col-md-4">
+          <h3 class="h6 text-uppercase fw-bold text-white">Quick Links</h3>
+          <ul class="list-unstyled small">
+            <li><a href="index.html" class="footer-link">Home</a></li>
+            <li><a href="about.html" class="footer-link">About</a></li>
+            <li><a href="destinations.html" class="footer-link">Destinations</a></li>
+            <li><a href="packages.html" class="footer-link">Packages &amp; Pricing</a></li>
+            <li><a href="contact.html" class="footer-link">Contact &amp; FAQ</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h3 class="h6 text-uppercase fw-bold text-white">Popular Trips</h3>
+          <ul class="list-unstyled small">
+            <li><a href="destination-detail.html?place=sundarbans" class="footer-link">Sundarbans Mangrove Cruise</a></li>
+            <li><a href="destination-detail.html?place=sylhet" class="footer-link">Sylhet Tea &amp; Swamp Tour</a></li>
+            <li><a href="destination-detail.html?place=bandarban" class="footer-link">Bandarban Hill Retreat</a></li>
+            <li><a href="destination-detail.html?place=coxs-bazar" class="footer-link">Cox's Bazar &amp; Inani Coast</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="border-secondary my-4" />
+      <p class="small text-secondary text-center mb-0">&copy; 2026 Sundarban Trails. Built for CIS 133L Lab Project.</p>
+    </div>
+  </footer>
+
+  <button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="Scroll back to top">&uarr;</button>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
